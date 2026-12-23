@@ -128,6 +128,24 @@ window.KIT.inSeason = function (occasions) {
 };
 window.KIT.storyOf = key => window.KIT.STORIES.find(s => s.key === key);
 
+// 今日の「月-日」と、サンタからの手紙（ADVENT）をいま売っているか（2026-12-23。終わったあとは、間に合うお話へ案内する）
+window.KIT.today = function () {
+  const now = new Date();
+  return String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+};
+window.KIT.mdText = md => Number(md.slice(0, 2)) + '月' + Number(md.slice(3)) + '日';
+window.KIT.adventOpen = function () {
+  const a = window.KIT.ADVENT, md = window.KIT.today();
+  return !!a && md >= a.SALE_FROM && md <= a.SALE_UNTIL;
+};
+// いま売っている季節のうち、いちばん早く終わるもの（例：12/23 なら christmas、12/26 なら shougatsu、なければ ''）
+window.KIT.seasonNow = function () {
+  const k = window.KIT, md = k.today();
+  const left = u => (u >= md ? 0 : 1) + u;  // 年をまたぐ季節（お正月）は、来年の日付としてくらべる
+  return Object.keys(k.SEASONS).filter(o => k.inSeason([o]))
+    .sort((a, b) => (left(k.SEASONS[a].until) < left(k.SEASONS[b].until) ? -1 : 1))[0] || '';
+};
+
 // お話の題：name は漢字だけ（例：海賊の宝）、rubyOf はふりがなつきのHTML
 // ふりがなは漢字の上にはみ出して置く（<ruby> だと読みが長いとき漢字の間があいてしまうため）
 (function () {

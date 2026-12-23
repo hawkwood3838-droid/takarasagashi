@@ -42,11 +42,20 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#B5452F" stroke-width="4" stroke-linecap="round"/></svg><span data-kit="product">おうちクエスト</span><span class="brand-tag">名前入り</span></a>
-    <a class="btn btn-sm" href="#santa-order">注文する</a>
+    <a class="btn btn-sm js-open-only" href="#santa-order">注文する</a>
   </div>
 </header>
 
 <main>
+  <!-- 売る期間（ADVENT.SALE_UNTIL）が終わったら出す。いま間に合うお話へ案内する -->
+  <section class="santa-closed" id="santa-closed" hidden>
+    <div class="wrap narrow">
+      <h2 id="closed-title"></h2>
+      <p id="closed-text"></p>
+      <a class="btn" id="closed-link" href="./"></a>
+    </div>
+  </section>
+
   <section class="santa-hero">
     <div class="wrap">
       <div>
@@ -55,7 +64,7 @@
         <ul class="santa-points">
           <li>3〜12さい</li><li>1日5〜10分</li><li>A4で印刷</li><li>PDFでお届け</li><li><span class="js-price">1,480</span>円（税込）</li>
         </ul>
-        <div class="hero-cta"><a class="btn" href="#santa-order">名前を入れて注文する</a></div>
+        <div class="hero-cta js-open-only"><a class="btn" href="#santa-order">名前を入れて注文する</a></div>
       </div>
       <div class="santa-shots">
         <figure><img src="img/santa/calendar.webp" alt="ひみつのカレンダーの見本。文の中に日付の入った空き箱が並んでいる" width="600" height="875" loading="lazy"><figcaption>ひみつのカレンダー（見本）</figcaption></figure>
@@ -94,7 +103,7 @@
     </div>
   </section>
 
-  <section class="section section-sea" id="santa-order">
+  <section class="section section-sea js-open-only" id="santa-order">
     <div class="wrap narrow">
       <h2 class="page-title" style="margin-top:0">注文する</h2>
       <ol class="steps" aria-label="注文の流れ">

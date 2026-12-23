@@ -34,6 +34,12 @@
   const story = () => (form.querySelector('input[name="story"]:checked') || {}).value || '';
   const occasion = () => (form.querySelector('input[name="occasion"]:checked') || {}).value || '';
 
+  $('story-change').addEventListener('click', () => {
+    $('story-list').classList.remove('is-picked');
+    $('story-hint').textContent = 'どのお話で遊びますか。';
+    $('story-change').hidden = true;
+  });
+
   // ── いつ遊ぶか（お話で選べるものが変わる） ──
   function refreshOccasions() {
     const st = K.storyOf(story());
@@ -468,8 +474,19 @@
   if (saved) {
     restore(saved);
   } else {
-    const s = form.querySelector(`input[name="story"][value="${params.get('story') || ''}"]:not(:disabled)`);
-    if (s) s.checked = true;
+    const want = K.storyOf(params.get('story') || '');
+    const s = want && form.querySelector(`input[name="story"][value="${want.key}"]:not(:disabled)`);
+    if (s) {
+      s.checked = true;
+      // リンクで選んで来た人には、そのお話だけを出す。ほかのお話は「かえる」を押すと全部出る（2026-12-23）
+      $('story-list').classList.add('is-picked');
+      s.closest('.story-opt').classList.add('is-pick');
+      $('story-hint').textContent = 'このお話で作ります。';
+      $('story-change').hidden = false;
+    } else if (want) {
+      const soon = (K.SEASONS[want.occasions[0]] || {}).soon || '';
+      notice('notice-info', `「${esc(want.name)}」は、いまの時期は販売していません（${esc(soon)}販売）。ほかのお話からお選びください。`);
+    }
     refreshOccasions();
     nameRow();
     refreshSpots();

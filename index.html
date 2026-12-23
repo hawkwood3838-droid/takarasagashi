@@ -45,6 +45,8 @@
           <p id="try-hint" class="hint" style="margin-top:6px">ひらがなで入れると、手紙の見本に名前が入ります。</p>
         </div>
 
+        <a class="season-now" id="season-now" href="#lineup" hidden></a>
+
         <div class="hero-cta">
           <a class="btn" href="#lineup"><span class="price-tag"><span data-kit="price">980</span>円</span>・お話をえらぶ</a>
           <span class="hero-note"><span data-kit="stories">13</span>のお話・3〜8さい（9〜12さいは「<span data-kit="older_name">なぞときチャレンジ</span>」<span data-kit="price_older">1,280</span>円）・A4で印刷・クレジットカード払い</span>
@@ -76,34 +78,48 @@
     <div class="wrap">
       <h2>お話をえらぶ</h2>
       <p class="sub">どのお話も、年齢に合わせて謎の難しさが変わります。おたんじょうび用と、ふだんの日（ごほうび・雨の日）用が選べます。</p>
+      <nav class="lineup-jump" id="lineup-jump" aria-label="お話の種類"></nav>
+      <div id="lineup-blocks">
+      <div class="lineup-block" id="season-year" data-label="おたんじょうび・ふだんの日">
+      <h3 class="lineup-head">おたんじょうび・ふだんの日のお話</h3>
       <div class="lineup" id="lineup-year"></div>
+      </div>
+
+      <div class="lineup-block" id="season-christmas" data-label="クリスマス">
+      <h3 class="lineup-head">季節のお話：クリスマス</h3>
+      <p class="sub">3本は同じなかまが出てくるシリーズです。続けて遊ぶと、お話がつながります。</p>
+      <div class="lineup" id="lineup-christmas"></div>
+      <a class="santa-band" id="santa-band" href="santa.html">
+        <img src="img/santa/letter.webp" alt="" width="600" height="415" loading="lazy">
+        <span><span class="story-badge">12月だけ</span><b>サンタからの<span class="js-adv-letters">12</span>通の手紙</b>
+        <small>12月<span class="js-adv-first">13</span>日から毎日1通ずつ読む、名前入りの手紙と暗号のなぞときアドベントカレンダー（12通分をまとめてPDFでお届け）。3〜12さい・<span class="js-adv-price">1,480</span>円</small></span>
+      </a>
+
+      </div>
+      <div class="lineup-block" id="season-shougatsu" data-label="お正月">
+      <h3 class="lineup-head">季節のお話：お正月</h3>
+      <p class="sub">家族やいとこが集まるお正月に。名前は6人まで入れられます。</p>
+      <div class="lineup" id="lineup-shougatsu"></div>
+
+      </div>
+      <div class="lineup-block" id="season-setsubun" data-label="節分">
+      <h3 class="lineup-head">季節のお話：節分</h3>
+      <p class="sub">豆まきの前に。こわくない赤鬼が、家に「福」を残していきます。</p>
+      <div class="lineup" id="lineup-setsubun"></div>
+
+      </div>
+      <div class="lineup-block" id="season-hinamatsuri" data-label="ひなまつり">
+      <h3 class="lineup-head">季節のお話：ひなまつり</h3>
+      <p class="sub">子どもみんなの成長のお祝いに。きょうだいで一緒に遊べます。</p>
+      <div class="lineup" id="lineup-hinamatsuri"></div>
+      </div>
+      </div>
 
       <a class="santa-band set-band" href="set.html">
         <span class="set-mark" aria-hidden="true">3</span>
         <span><span class="story-badge">まとめ買い</span><b><span class="js-set-title">3回分セット</span>　<span class="js-set-price">2,480</span>円</b>
         <small>好きなお話を、好きな日に3回作れる引き換えコード。おたんじょうび・クリスマス・雨の日に。贈り物にも（3〜8さい）</small></span>
       </a>
-
-      <h3 class="lineup-head">季節のお話：クリスマス</h3>
-      <p class="sub">3本は同じなかまが出てくるシリーズです。続けて遊ぶと、お話がつながります。</p>
-      <div class="lineup" id="lineup-christmas"></div>
-      <a class="santa-band" href="santa.html">
-        <img src="img/santa/letter.webp" alt="" width="600" height="415" loading="lazy">
-        <span><span class="story-badge">12月だけ</span><b>サンタからの<span class="js-adv-letters">12</span>通の手紙</b>
-        <small>12月<span class="js-adv-first">13</span>日から毎日1通ずつ読む、名前入りの手紙と暗号のなぞときアドベントカレンダー（12通分をまとめてPDFでお届け）。3〜12さい・<span class="js-adv-price">1,480</span>円</small></span>
-      </a>
-
-      <h3 class="lineup-head">季節のお話：お正月</h3>
-      <p class="sub">家族やいとこが集まるお正月に。名前は6人まで入れられます。</p>
-      <div class="lineup" id="lineup-shougatsu"></div>
-
-      <h3 class="lineup-head">季節のお話：節分</h3>
-      <p class="sub">豆まきの前に。こわくない赤鬼が、家に「福」を残していきます。</p>
-      <div class="lineup" id="lineup-setsubun"></div>
-
-      <h3 class="lineup-head">季節のお話：ひなまつり</h3>
-      <p class="sub">子どもみんなの成長のお祝いに。きょうだいで一緒に遊べます。</p>
-      <div class="lineup" id="lineup-hinamatsuri"></div>
     </div>
   </section>
 
@@ -263,6 +279,23 @@
   document.getElementById('lineup-shougatsu').innerHTML = K.STORIES.filter(function (s) { return s.line === 'shougatsu'; }).map(card).join('');
   document.getElementById('lineup-setsubun').innerHTML = K.STORIES.filter(function (s) { return s.line === 'setsubun'; }).map(card).join('');
   document.getElementById('lineup-hinamatsuri').innerHTML = K.STORIES.filter(function (s) { return s.line === 'hinamatsuri'; }).map(card).join('');
+
+  // いちばん早く終わる季節のお話を、一覧の最初に出す（2026-12-23）。終わったサンタからの手紙は出さない
+  var blocks = document.getElementById('lineup-blocks');
+  var top = K.seasonNow();
+  if (top) blocks.insertBefore(document.getElementById('season-' + top), blocks.firstChild);
+  document.getElementById('santa-band').hidden = !K.adventOpen();
+  document.getElementById('lineup-jump').innerHTML = Array.prototype.map.call(blocks.children, function (b) {
+    var key = b.id.replace('season-', '');
+    return key === 'year' || K.inSeason([key]) ? '<a href="#' + b.id + '">' + esc(b.dataset.label) + '</a>' : '';
+  }).join('');
+  if (top) {
+    var now = document.getElementById('season-now');
+    now.href = '#season-' + top;
+    now.innerHTML = '<b>' + esc(K.OCCASIONS[top].label) + 'のお話は ' + esc(K.mdText(K.SEASONS[top].until)) + 'まで</b>'
+      + '<small>ご注文から、ふつうは数分でPDFが届きます。お話を見る →</small>';
+    now.hidden = false;
+  }
 
   // 手紙の見本に名前を入れる
   var nameEl = document.getElementById('try-name');

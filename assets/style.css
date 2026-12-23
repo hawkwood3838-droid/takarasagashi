@@ -285,3 +285,21 @@ input[aria-invalid="true"] { border-color: var(--rust); background: #FFF6F3; }
 [hidden] { display: none !important; }
 /* 9〜12さい（なぞときチャレンジ）の年齢の見出し（2026-10-27） */
 .seg .age-older-label { flex-basis: 100%; display: block; min-width: 0; min-height: 0; padding: 8px 0 0; border: none; border-radius: 0; background: none; font-weight: 700; font-size: .92em; }
+
+/* ── 季節のお話への近道と、終わった商品の案内（2026-12-23） ── */
+.site-head .btn-sm { white-space: nowrap; flex: none; }
+@media (max-width: 420px) { .site-head .wrap { gap: 8px; } .site-head .brand { font-size: 16px; } .site-head .btn-sm { padding: 6px 12px; font-size: 14px; } .site-head .brand-tag { display: none; } }
+.season-now { display: block; margin: 20px 0 0; padding: 12px 16px; border: 2px solid var(--ink); border-radius: var(--radius); background: #F7E8E4; color: inherit; text-decoration: none; }
+.season-now b { display: block; font-size: 18px; font-weight: 900; }
+.season-now small { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+.season-now:hover b { text-decoration: underline; }
+.lineup-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.lineup-jump a { padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: inherit; font-size: 15px; font-weight: 700; text-decoration: none; }
+.lineup-jump a:hover { background: var(--sea); }
+.lineup-block { scroll-margin-top: 60px; }
+.lineup-block:first-child .lineup-head { margin-top: 24px; }
+.story-pick.is-picked { grid-template-columns: minmax(150px, 220px); }
+.story-pick.is-picked .story-opt:not(.is-pick) { display: none; }
+.santa-closed { padding: 28px 0; background: #fff; border-bottom: 2px solid var(--ink); }
+.santa-closed h2 { margin: 0 0 8px; font-size: 22px; }
+.santa-closed p { margin: 0 0 16px; }

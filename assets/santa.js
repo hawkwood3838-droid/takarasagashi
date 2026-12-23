@@ -182,6 +182,18 @@
     notice('notice-info', `${mdText(A.SALE_FROM)}から${mdText(A.SALE_UNTIL)}まで販売します。入力と確認まではお試しいただけます。`);
     $('pay-btn').disabled = true;
   }
+  // 売る期間が終わったら、注文の欄は出さずに、いま間に合うお話へ案内する（2026-12-23）
+  if (K.API_URL && !open) {
+    const pick = K.STORIES.find(s => s.line === 'christmas' && K.inSeason(s.occasions));
+    $('closed-title').textContent = md > A.SALE_UNTIL ? `今年の注文は、${mdText(A.SALE_UNTIL)}で終わりました` : `${mdText(A.SALE_FROM)}から販売します`;
+    $('closed-text').textContent = pick
+      ? `クリスマスの朝に遊べる、名前入りの宝さがしがあります。「${pick.name}」は ${K.PRICE.toLocaleString('ja-JP')}円（3〜8さい）、${mdText(K.SEASONS.christmas.until)}まで。ご注文から、ふつうは数分でPDFが届きます。`
+      : '名前入りの宝さがし「おうちクエスト」は、いまも注文できます。ご注文から、ふつうは数分でPDFが届きます。';
+    $('closed-link').textContent = pick ? '25日の朝の宝さがしを見る' : 'お話をえらぶ';
+    $('closed-link').href = pick ? 'order.html?story=' + encodeURIComponent(pick.key) : './#lineup';
+    $('santa-closed').hidden = false;
+    document.querySelectorAll('.js-open-only').forEach(el => { el.hidden = true; });
+  }
   const params = new URLSearchParams(location.search);
   let saved = null;
   if (params.get('canceled')) {
