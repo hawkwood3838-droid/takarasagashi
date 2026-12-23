@@ -206,7 +206,7 @@ input[aria-invalid="true"] { border-color: var(--rust); background: #FFF6F3; }
 
 .summary { border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; margin: 0 0 20px; }
 .summary h2 { margin: 0; padding: 10px 16px; font-size: 17px; font-weight: 900; background: var(--sea); border-bottom: 2px solid var(--ink); }
-.summary dl { margin: 0; padding: 4px 16px 10px; display: grid; grid-template-columns: 8.5em 1fr; }
+.summary dl { margin: 0; padding: 4px 16px 10px; display: grid; grid-template-columns: 8.5em minmax(0, 1fr); }
 .summary dt, .summary dd { padding: 9px 0; border-bottom: 1px solid var(--line); margin: 0; }
 .summary dt { font-weight: 900; font-size: 14px; color: var(--ink-soft); padding-right: 10px; }
 .summary dd { font-weight: 700; }
@@ -303,3 +303,8 @@ input[aria-invalid="true"] { border-color: var(--rust); background: #FFF6F3; }
 .santa-closed { padding: 28px 0; background: #fff; border-bottom: 2px solid var(--ink); }
 .santa-closed h2 { margin: 0 0 8px; font-size: 22px; }
 .santa-closed p { margin: 0 0 16px; }
+
+/* 購入後のページ「つぎに遊ぶなら」（2026-12-23） */
+#next-story { margin: 28px 0 36px; }
+.next-head { margin: 0 0 10px; font-size: 20px; font-weight: 900; }
+.summary dd { overflow-wrap: anywhere; }  /* 長いメールアドレスが スマホで右に切れていた（2026-12-23） */

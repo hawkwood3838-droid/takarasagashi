@@ -146,6 +146,15 @@ window.KIT.seasonNow = function () {
     .sort((a, b) => (left(k.SEASONS[a].until) < left(k.SEASONS[b].until) ? -1 : 1))[0] || '';
 };
 
+// 買った人への「つぎは これ」に出すお話（2026-12-23）：いま売っている季節のうち、いちばん あとまで遊べるもの
+// （12/23 なら お正月、2/2 なら ひなまつり）。季節のお話がなければ ''（おたんじょうび・ふだんの日の一覧へ案内する）
+window.KIT.seasonNext = function () {
+  const k = window.KIT, md = k.today();
+  const left = u => (u >= md ? 0 : 1) + u;
+  return Object.keys(k.SEASONS).filter(o => k.inSeason([o]))
+    .sort((a, b) => (left(k.SEASONS[a].until) > left(k.SEASONS[b].until) ? -1 : 1))[0] || '';
+};
+
 // お話の題：name は漢字だけ（例：海賊の宝）、rubyOf はふりがなつきのHTML
 // ふりがなは漢字の上にはみ出して置く（<ruby> だと読みが長いとき漢字の間があいてしまうため）
 (function () {

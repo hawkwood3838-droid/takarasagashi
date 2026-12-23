@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ご注文ありがとうございます｜{product}</title>
+<title>ご注文ありがとうございます｜おうちクエスト</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +39,17 @@
       </dl>
     </div>
     <p>このページは閉じても大丈夫です。</p>
+    <section id="next-story">
+      <h2 class="next-head">つぎに遊ぶなら</h2>
+      <article class="story">
+        <div class="story-pic"><img id="next-pic" src="img/stories/kaizoku.webp" alt="" width="92" height="112"></div>
+        <div class="story-body">
+          <h3 id="next-title">おたんじょうび・ふだんの日のお話</h3>
+          <p class="story-blurb" id="next-blurb">前の晩の注文でも間に合います。お話と隠し場所を変えると、別の宝さがしになります。</p>
+          <a class="btn btn-sm" id="next-link" href="./#season-year">お話を見る</a>
+        </div>
+      </article>
+    </section>
   </div>
 
   <div id="state-set" hidden>
@@ -83,6 +94,17 @@
   const show = id => ['checking', 'paid', 'set', 'unpaid', 'error'].forEach(s => {
     document.getElementById('state-' + s).hidden = s !== id;
   });
+  // つぎのお話の案内（2026-12-23）：季節のお話があれば それに変える。なければ、もとから書いてある お話の一覧への案内のまま
+  const showNext = () => {
+    const K = window.KIT, season = K.seasonNext(), $ = id => document.getElementById(id);
+    const s = season && K.STORIES.find(x => x.occasions.includes(season));
+    if (!s) return;
+    $('next-pic').src = 'img/stories/' + s.key + '.webp';
+    $('next-title').innerHTML = K.rubyOf(s);
+    $('next-blurb').textContent = s.blurb + '（' + K.mdText(K.SEASONS[season].until) + 'まで）';
+    $('next-link').href = 'order.html?story=' + s.key;
+    $('next-link').textContent = 'このお話で注文する';
+  };
   const sid = new URLSearchParams(location.search).get('session_id') || '';
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid) || !window.KIT.API_URL) { show('error'); return; }
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -103,6 +125,7 @@
       document.getElementById('order-id').textContent = data.order_id || '-';
       if (data.email) document.getElementById('mail-to').textContent = data.email;
       try { sessionStorage.removeItem('kit-order-draft'); } catch (e) { /* 何もしない */ }
+      showNext();
       show('paid');
       return;
     } catch (e) {
