@@ -308,3 +308,23 @@ input[aria-invalid="true"] { border-color: var(--rust); background: #FFF6F3; }
 #next-story { margin: 28px 0 36px; }
 .next-head { margin: 0 0 10px; font-size: 20px; font-weight: 900; }
 .summary dd { overflow-wrap: anywhere; }  /* 長いメールアドレスが スマホで右に切れていた（2026-12-23） */
+
+/* ── お話ごとの「ひと目で分かる」まとめと、手紙の見本（2026-12-23） ── */
+.sample { display: block; color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1.5; text-align: center; }
+.story-pic .sample { margin-top: 8px; }
+.sample img, .story-pic .sample img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; margin-bottom: 2px; }
+.sample:hover img { border-color: var(--ink); }
+.story-pick.is-picked { grid-template-columns: minmax(0, 420px); }
+.story-pick.is-picked .story-opt > span { display: grid; grid-template-columns: 50px 1fr; column-gap: 12px; align-content: center; justify-items: start; text-align: left; padding: 6px 12px; }
+.story-pick.is-picked .story-opt img { grid-row: 1 / 3; width: 50px; height: 60px; margin: 0; }
+.story-pick.is-picked .story-opt b { align-self: end; font-size: 16px; }
+.story-pick.is-picked .story-opt small { font-size: 12.5px; margin: 0; }
+.story-sum { display: grid; grid-template-columns: minmax(0, 150px) minmax(max-content, 1fr); gap: 12px; align-items: center; max-width: 420px; margin: 8px 0 0; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; }
+.story-sum dl { margin: 0; }
+.story-sum dl div { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.story-sum dl div:last-child { border-bottom: 0; }
+.story-sum dt { flex: none; width: 4.2em; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.story-sum dd { margin: 0; font-size: 15px; font-weight: 900; white-space: nowrap; }
+.sample-view { width: min(94vw, 900px); max-width: none; padding: 12px; border: 2px solid var(--ink); border-radius: var(--radius); color: var(--ink); text-align: center; }
+.sample-view::backdrop { background: rgba(31, 58, 95, .6); }
+.sample-view p { margin: 8px 0 10px; font-size: 14px; }

@@ -19,6 +19,9 @@ window.KIT = {
   // お話の一覧に出す「対象年齢」と「遊ぶ時間」（2026-10-27）。3〜4さいは約15分、5さい以上は20〜30分。9〜12さいは なぞときチャレンジ（値段は PRICE_OLDER）
   AGE_LABEL: '3〜12さい',
   PLAY_TIME: '15〜30分',
+  // 刷る枚数（A4・片面）と届くまで（2026-12-23）。18のお話×3・6・8・10さいのPDFを作って数えた（どれも6ページ。きょうだい版は9ページ）
+  SHEETS: 6,
+  ARRIVE: 'ふつうは数分',
   LITTLE_AGE: 4, // この年齢以下は字を読まない版（隠し場所は4か所）
   // きょうだい版（2026-10-28）：下の子用（●）の手紙とカードを足す。受付の CONFIG.KYOUDAI・キット作成の KYOUDAI_AGES と同じ
   KYOUDAI: { PLUS: 300, AGES: [3, 4, 5, 6, 7, 8] },
@@ -165,6 +168,30 @@ window.KIT.seasonNext = function () {
     + esc(s.title).split(' ').map(t => t.replace(RUBY_RE, '<span class="rb">$1<span class="rt" aria-hidden="true">$2</span></span>')).join('<wbr>')
     + '</span>';
 })();
+
+// お話ごとの「手紙の見本」（2026-12-23）。本物のPDFの手紙を「ゆうきくん・6さい」で作った画像（img/stories/sample-キー.webp、小さい方は -s）
+// 押すと大きく出る。大きく出せないブラウザでは、ふつうのリンクとして画像が開く
+window.KIT.sampleLink = (s, lazy) => {
+  const f = 'img/stories/sample-' + encodeURIComponent(s.key);
+  return '<a class="sample" href="' + f + '.webp" target="_blank" rel="noopener" data-name="' + s.name + '">'
+    + '<img src="' + f + '-s.webp" alt="「' + s.name + '」の手紙の見本" width="150" height="104"' + (lazy ? ' loading="lazy"' : '') + '>'
+    + '<span>見本を見る</span></a>';
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.sample');
+  if (!a || typeof HTMLDialogElement !== 'function' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const d = document.createElement('dialog');
+  d.className = 'sample-view';
+  d.setAttribute('aria-label', '手紙の見本');
+  d.innerHTML = '<img src="' + a.getAttribute('href') + '" alt="「' + a.dataset.name + '」の手紙の見本" width="1000" height="693">'
+    + '<p>「' + a.dataset.name + '」の手紙の見本（6さい）<br>謎は、年齢とご注文ごとに変わります。</p>'
+    + '<button class="btn btn-sm" type="button">とじる</button>';
+  d.addEventListener('click', () => d.close());
+  d.addEventListener('close', () => d.remove());
+  document.body.appendChild(d);
+  d.showModal();
+  e.preventDefault();
+});
 
 // 商品名などを、ページ内の data-kit="..." の場所に入れる
 document.addEventListener('DOMContentLoaded', () => {

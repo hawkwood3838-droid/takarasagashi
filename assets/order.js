@@ -37,8 +37,29 @@
   $('story-change').addEventListener('click', () => {
     $('story-list').classList.remove('is-picked');
     $('story-hint').textContent = 'どのお話で遊びますか。';
+    $('story-hint').hidden = false;
     $('story-change').hidden = true;
   });
+
+  // ── 選んだお話の「ひと目で分かる」まとめ（2026-12-23）：年齢・遊ぶ時間・刷る枚数・届くまで・手紙の見本 ──
+  // 引き換え（支払い済み）の人には出さない。前に開いた古い config.js が残っている人にも出さない（注文は止めない）
+  function refreshSum() {
+    try {
+      const s = !RD && K.sampleLink && K.storyOf(story());
+      let box = $('story-sum');
+      if (!s) { if (box) box.remove(); return; }
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'story-sum';
+        box.className = 'story-sum';
+        $('story-change').before(box);
+      }
+      box.innerHTML = K.sampleLink(s) + '<dl>'
+        + [['年齢', K.AGE_LABEL], ['遊ぶ時間', K.PLAY_TIME], ['印刷', `A4で${K.SHEETS}枚`], ['届くまで', K.ARRIVE]]
+          .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
+      if (getComputedStyle(box).display !== 'grid') box.remove();  // 古い style.css が残っているときは、形がくずれるので出さない
+    } catch (err) { /* まとめが出せなくても、注文は止めない */ }
+  }
 
   // ── いつ遊ぶか（お話で選べるものが変わる） ──
   function refreshOccasions() {
@@ -209,7 +230,7 @@
 
   form.addEventListener('change', e => {
     const nm = e.target.name;
-    if (nm === 'story') refreshOccasions();
+    if (nm === 'story') { refreshOccasions(); refreshSum(); }
     if (nm === 'occasion') { refreshOccasionNote(); refreshNames(); }
     if (nm === 'age') { refreshBirthday(); refreshLevel(); refreshSpots(); refreshKd(); refreshPrice(); }
     if (nm === 'level') { refreshLevel(); refreshSpots(); refreshKd(); }
@@ -491,4 +512,6 @@
     nameRow();
     refreshSpots();
   }
+  refreshSum();
+  $('story-hint').hidden = !!$('story-sum') && $('story-list').classList.contains('is-picked');  // まとめが出ているときは、1行へらして入力欄を上に寄せる
 })();

@@ -259,9 +259,11 @@
     var btn = open
       ? '<a class="btn btn-sm" href="order.html?story=' + encodeURIComponent(s.key) + '">このお話で注文する</a>'
       : '<span class="btn btn-sm" aria-disabled="true">' + esc(soon) + '販売</span>';
-    return '<article class="story"><div class="story-pic"><img src="img/stories/' + esc(s.key) + '.webp" alt="' + esc(s.host) + '" loading="lazy"></div>'
+    return '<article class="story"><div class="story-pic"><img src="img/stories/' + esc(s.key) + '.webp" alt="' + esc(s.host) + '" loading="lazy">'
+      + (K.sampleLink ? K.sampleLink(s, true) : '') + '</div>'  // 古い config.js が残っている人には、見本なしで一覧だけ出す
       + '<div class="story-body">' + season + '<h3>' + K.rubyOf(s) + '</h3><p class="story-host">' + esc(s.host) + '</p>'
       + '<p class="story-meta"><span>' + esc(K.AGE_LABEL) + '</span><span>あそぶ時間 ' + esc(K.PLAY_TIME) + '</span>'
+      + (K.SHEETS ? '<span>A4で' + K.SHEETS + '枚</span><span>' + esc(K.ARRIVE) + 'で届く</span>' : '')
       + (s.line === 'christmas' ? '<span>おすすめ：25日の朝</span>' : s.line === 'shougatsu' ? '<span>家族で6人まで</span>' : '') + '</p>'
       + '<p class="story-blurb">' + esc(s.blurb) + '</p>' + btn + '</div></article>';
   }
