@@ -125,7 +125,7 @@
       document.getElementById('order-id').textContent = data.order_id || '-';
       if (data.email) document.getElementById('mail-to').textContent = data.email;
       try { sessionStorage.removeItem('kit-order-draft'); } catch (e) { /* 何もしない */ }
-      showNext();
+      try { showNext(); } catch (e) { /* 前に開いた古い config.js が残っている人でも、支払いの確認は止めない */ }
       show('paid');
       return;
     } catch (e) {
