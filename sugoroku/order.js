@@ -294,7 +294,7 @@
     btn.textContent = '支払い画面を用意しています…';
     showErr('submit-err', '');
     try {
-      const res = await fetch(K.API_URL, { method: 'POST', body: JSON.stringify({ action: 'order', order: current }) });
+      const res = await fetch(K.API_URL, { method: 'POST', body: JSON.stringify({ action: 'order', from: K.cameFrom, order: current }) });
       const data = await res.json();
       if (!data.ok || !data.url) throw new Error(data.error || '支払い画面を用意できませんでした');
       window.location.href = data.url;
