@@ -157,6 +157,48 @@ window.KIT.seasonNext = function () {
   return Object.keys(k.SEASONS).filter(o => k.inSeason([o]))
     .sort((a, b) => (left(k.SEASONS[a].until) > left(k.SEASONS[b].until) ? -1 : 1))[0] || '';
 };
+// どこから来た注文か（2026-12-23）：最初に開いた1ページ目で、参照元を サイト名だけの短い言葉（note・google など）にして覚える。
+// 覚えるのは このタブの sessionStorage だけ。見ていたページのアドレスや、個人を見分ける番号は残さない。Cookie・外部の計測サービスも使わない。
+// URL に ?from=xxx（英小文字・数字・ハイフン 20文字まで。PDFのQRや インスタのリンク用の目印）があれば、そちらを優先する。
+// 注文を送るときは order の外に from として付ける（すごろくの order.from は「贈る人」なので、中に入れると ぶつかる）
+window.KIT.cameFrom = '';
+(function () {
+  const KEY = 'kit-from';
+  // アプリから開いたときの参照元は android-app://（アプリの名前）になる
+  const SITES = [
+    ['note', /(^|\.)note\.(com|mu)$/],
+    ['google', /(^|\.)google\.(com|[a-z]{2}|com?\.[a-z]{2})$|^com\.google\.android\.googlequicksearchbox$/],
+    ['yahoo', /(^|\.)yahoo\.(com|co\.jp)$/],
+    ['bing', /(^|\.)bing\.com$/],
+    ['instagram', /(^|\.)instagram\.com$|^com\.instagram\.android$/],
+    ['x', /^t\.co$|(^|\.)(x|twitter)\.com$|^com\.twitter\.android$/],
+    ['facebook', /(^|\.)facebook\.com$|^com\.facebook\.katana$/],
+    ['line', /(^|\.)line\.me$|^jp\.naver\.line\.android$/],
+    ['pinterest', /(^|\.)pinterest\.(com|jp|[a-z]{2}|com?\.[a-z]{2})$|^pin\.it$|^com\.pinterest$/],
+    ['booth', /(^|\.)booth\.pm$/],
+  ];
+  const clean = s => String(s || '').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 40);
+  const hostOf = url => ((/^[a-z][a-z0-9+.-]*:\/\/([^\/?#]+)/i.exec(url) || [])[1] || '').replace(/^.*@/, '').replace(/:\d+$/, '').toLowerCase();
+  try {
+    let saved = '';
+    try { saved = clean(sessionStorage.getItem(KEY)); } catch (e) { /* 使えなくても続ける */ }
+    const params = new URLSearchParams(location.search);
+    const mark = params.get('from') || '';
+    let from = saved;
+    if (/^[a-z0-9-]{1,20}$/.test(mark)) {
+      from = mark;
+    } else if (!saved && !params.has('canceled') && !params.has('session_id')) {  // Stripe から戻ったページでは決めない
+      const ref = document.referrer || '';
+      const host = hostOf(ref);
+      const hit = SITES.find(s => s[1].test(host));
+      // 自分のサイトの中の移動・Stripe からの戻りで 前の記録がないときは、分からないまま（空）にしておく
+      if (!ref) from = 'chokusetsu';
+      else if (host !== location.hostname.toLowerCase() && host !== 'checkout.stripe.com') from = hit ? hit[0] : clean(host);
+    }
+    window.KIT.cameFrom = from;
+    if (from && from !== saved) sessionStorage.setItem(KEY, from);
+  } catch (e) { /* 分からなくても、注文は今までどおり */ }
+})();
 
 // お話の題：name は漢字だけ（例：海賊の宝）、rubyOf はふりがなつきのHTML
 // ふりがなは漢字の上にはみ出して置く（<ruby> だと読みが長いとき漢字の間があいてしまうため）
