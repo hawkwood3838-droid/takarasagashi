@@ -43,6 +43,7 @@
 
   // ── 選んだお話の「ひと目で分かる」まとめ（2026-12-23）：年齢・遊ぶ時間・刷る枚数・届くまで・手紙の見本 ──
   // 引き換え（支払い済み）の人には出さない。前に開いた古い config.js が残っている人にも出さない（注文は止めない）
+  const sheets = () => (document.getElementById('kd-on').checked && !document.getElementById('kd-box').hidden ? 9 : K.SHEETS);
   function refreshSum() {
     try {
       const s = !RD && K.sampleLink && K.storyOf(story());
@@ -55,7 +56,7 @@
         $('story-change').before(box);
       }
       box.innerHTML = K.sampleLink(s) + '<dl>'
-        + [['年齢', K.AGE_LABEL], ['遊ぶ時間', K.PLAY_TIME], ['印刷', `A4で${K.SHEETS}枚`], ['届くまで', K.ARRIVE]]
+        + [['年齢', K.AGE_LABEL], ['遊ぶ時間', K.PLAY_TIME], ['印刷', `A4で${sheets()}枚`], ['届くまで', K.ARRIVE]]
           .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
       if (getComputedStyle(box).display !== 'grid') box.remove();  // 古い style.css が残っているときは、形がくずれるので出さない
     } catch (err) { /* まとめが出せなくても、注文は止めない */ }
@@ -185,6 +186,10 @@
       : y <= K.LITTLE_AGE ? `下の子用は ${y}さい向けの絵のなぞ（字を読まない版）です。` : `下の子用は ${y}さい向けの文字の暗号です。`;
     if (tooYoung && multi) $('age2-note').textContent = 'きょうだい版は、上の子の謎が5さい以上（字を読む版）のときに選べます。';
     refreshPrice();
+    const n = sheets(), yen = (n * 60).toLocaleString('ja-JP');
+    document.querySelectorAll('.ph-cost').forEach(el => { el.textContent = `カラー${n}枚で${yen}円くらい`; });
+    if ($('sum-sheets')) { $('sum-sheets').textContent = n; $('sum-cost').textContent = yen; }  // 引き換えのときは この欄がない
+    refreshSum();
   }
   $('kd-on').addEventListener('change', refreshKd);
   // おたんじょうびで2人以上のときだけ、おたんじょうびの子の年齢をたずねる（1人なら年齢と同じ）
@@ -323,7 +328,12 @@
     const o = collect();
     document.querySelectorAll('.kid-name').forEach((el, i) => { el.value = o.names[i].name; });
     const first = validate(o);
-    if (first) { first.focus(); return; }
+    if (first) {  // 赤い字が画面のまん中に来るように動かす
+      const er = first.closest('.field') && first.closest('.field').querySelector('.err:not([hidden])');
+      first.focus({ preventScroll: true });
+      (er || first).scrollIntoView({ block: 'center' });
+      return;
+    }
     current = o;
     try { sessionStorage.setItem(STORE, JSON.stringify(o)); } catch (err) { /* 保存できなくても続ける */ }
     const st = K.storyOf(o.story);
@@ -344,6 +354,7 @@
     refreshPrice();
     form.hidden = true;
     confirmBox.hidden = false;
+    if ($('order-lead')) $('order-lead').hidden = true;
     $('step-input').removeAttribute('aria-current');
     $('step-confirm').setAttribute('aria-current', 'step');
     showErr('submit-err', '');
@@ -355,6 +366,7 @@
   $('back-btn').addEventListener('click', () => {
     confirmBox.hidden = true;
     form.hidden = false;
+    if ($('order-lead')) $('order-lead').hidden = !!RD;
     $('step-confirm').removeAttribute('aria-current');
     $('step-input').setAttribute('aria-current', 'step');
     window.scrollTo({ top: 0 });
@@ -415,6 +427,7 @@
   if (RD) {
     document.title = document.title.replace('注文する', '引き換える');
     $('redeem-field').hidden = false;
+    if ($('order-lead')) $('order-lead').hidden = true;
     $('redeem-legend').textContent = RD.legend || RD.label + 'で買った方';
     $('redeem-hint').textContent = RD.where + ' 名前などは、このページで入れてください。お支払いは' + RD.label + 'で済んでいるので、ここではかかりません。';
     document.querySelector('.page-title').textContent = RD.title || '名前入りキットに引き換える';
@@ -438,6 +451,7 @@
         + '<dt>引き換え</dt><dd>1つの注文番号につき1回です</dd></dl>';
     const note = $('pay-btn').closest('section').querySelector(':scope > .hint');
     if (note) note.remove();
+    document.querySelectorAll('#pay-anshin, #komatta').forEach(el => { el.hidden = true; });
     $('pay-btn').textContent = 'この内容で作る';
   }
 
@@ -509,7 +523,9 @@
       notice('notice-info', `「${esc(want.name)}」は、いまの時期は販売していません（${esc(soon)}販売）。ほかのお話からお選びください。`);
     }
     refreshOccasions();
-    nameRow();
+    let tryName = {};
+    try { tryName = JSON.parse(sessionStorage.getItem('kit-try-name') || '{}'); } catch (err) { /* 何もしない */ }
+    nameRow(tryName.name ? tryName : {});
     refreshSpots();
   }
   refreshSum();

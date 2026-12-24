@@ -21,6 +21,7 @@
 
 <main class="wrap narrow">
   <h1 class="page-title">注文する</h1>
+  <p class="order-lead" id="order-lead"><b>お子さまの名前が入る、おうちの宝さがしです。</b>家の中に隠したカードの暗号を解いて、プレゼントを見つけます。PDFがメールで届くので、家かコンビニで刷ります。<br>3〜8さい<b><span data-kit="price">980</span>円</b>・9〜12さい<b><span data-kit="price_older">1,280</span>円</b>（税込・送料なし）</p>
   <ol class="steps" aria-label="注文の流れ">
     <li id="step-input" aria-current="step">1 入力</li>
     <li id="step-confirm">2 確認</li>
@@ -49,6 +50,23 @@
       <div class="story-pick" id="story-list" role="radiogroup" aria-describedby="story-hint story-err"></div>
       <button class="btn btn-ghost btn-sm" type="button" id="story-change" style="margin-top:10px" hidden>ほかのお話にかえる</button>
       <p class="err" id="story-err" hidden></p>
+      <details class="print-help" id="print-help">
+        <summary>プリンターが無くても、大丈夫<small>セブン・ファミマ・ローソンで刷れます。<b class="ph-cost">カラー6枚で360円くらい</b>・スマホだけでOK</small></summary>
+        <p><b>セブン‐イレブン</b>（会員登録なし）</p>
+        <ol>
+          <li>アプリ「<a href="https://www.printing.ne.jp/support/lite/index.html" target="_blank" rel="noopener">かんたんnetprint</a>」を、先に入れておきます。</li>
+          <li>届いたPDFをスマホに保存して、アプリでそのPDFをえらびます。</li>
+          <li>出てきたQRを、お店のコピー機にかざして刷ります。<b>送った次の日の夜まで</b>に刷ってください。</li>
+        </ol>
+        <p><b>ファミリーマート・ローソン</b>（会員登録なし）</p>
+        <ol>
+          <li>サイト「<a href="https://networkprint.ne.jp/" target="_blank" rel="noopener">ネットワークプリント</a>」を開きます。</li>
+          <li>届いたPDFをスマホに保存して、サイトでそのPDFをえらびます。</li>
+          <li>出てきた番号を、お店のコピー機に入れて刷ります。登録した日を入れて8日間、刷れます。</li>
+        </ol>
+        <p><b>どちらも「A4・片面・カラー」で。</b>1枚60円くらいです。5さい以上の謎だけなら、白黒（1枚20円くらい）でも遊べます。</p>
+      </details>
+      <p class="hint print-test">家のプリンターが心配な方も、先にこの1枚で、ためし刷りができます：<a href="assets/bouken-no-sho.pdf" target="_blank" rel="noopener">スタンプ台紙（PDF・無料）</a></p>
     </fieldset>
 
     <fieldset class="field" id="occasion-field">
@@ -122,7 +140,7 @@
 
     <fieldset class="field">
       <legend><span class="q-num">7</span>プレゼントを隠す場所</legend>
-      <p class="hint" id="treasure-hint">最後の宝の場所です。プレゼントが入る場所を選んでください。</p>
+      <p class="hint" id="treasure-hint">最後の宝の場所です。プレゼントが入る場所を選んでください。中身は、おかし1つや絵本など、何でも大丈夫です。</p>
       <div class="spots" id="treasure-list" role="radiogroup" aria-describedby="treasure-hint treasure-err"></div>
       <p class="err" id="treasure-err" hidden></p>
     </fieldset>
@@ -163,11 +181,20 @@
         <dt>価格</dt><dd><span class="big-price"><span data-kit="price">980</span>円</span>（税込・送料なし）</dd>
         <dt>支払い方法</dt><dd>クレジットカード</dd>
         <dt>支払いの時期</dt><dd>次の画面でカード情報を入れたときに決済されます</dd>
-        <dt>お届け</dt><dd>決済のあと、ふつうは数分でPDFをメールでお送りします（遅くとも24時間以内）</dd>
-        <dt>返品・キャンセル</dt><dd>デジタル商品のため、お届け後はできません。ファイルの不具合や内容の誤りは、作り直しか返金で対応します。名前の打ちまちがいは、1回だけ無料で作り直します</dd>
+        <dt>お届け</dt><dd><b>ふつうは数分</b>で、PDFがメールに届きます（遅くとも24時間以内）</dd>
+        <dt>印刷</dt><dd>A4で<span id="sum-sheets">6</span>枚・片面（コンビニのカラーなら <span id="sum-cost">360</span>円くらい）</dd>
+        <dt>返品・キャンセル</dt><dd>デジタル商品のため、お届け後はできません。こまった時は、下のとおりにします</dd>
       </dl>
     </div>
-    <p class="hint">次の画面（Stripeの支払い画面）で、カード情報と、PDFを受け取るメールアドレスを入れます。</p>
+    <div class="komatta" id="komatta">
+      <h2>こまった時は、こうします</h2>
+      <ul>
+        <li><b>30分たっても届かない・開けない・お店のまちがい</b><br>迷惑メールのフォルダを見てから、<a href="#" data-kit-mail>お問い合わせ</a>へ。作り直して送るか、お金をお返しします</li>
+        <li><b>名前を打ちまちがえた</b><br>1回だけ、無料で作り直します</li>
+        <li><b>子どもが止まった</b><br>ヒント2つと、答えの紙がついています</li>
+      </ul>
+    </div>
+    <p class="anshin" id="pay-anshin"><b>カード番号は、お店には届きません。</b>支払いは、専門の会社 Stripe（ストライプ）の画面でします。会員登録はいりません。次の画面で、PDFを受け取るメールアドレスも入れます。</p>
     <p class="err" id="submit-err" hidden></p>
     <div class="form-actions">
       <button class="btn btn-ghost" type="button" id="back-btn">入力にもどる</button>

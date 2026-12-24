@@ -226,9 +226,10 @@ document.addEventListener('click', e => {
   d.className = 'sample-view';
   d.setAttribute('aria-label', '手紙の見本');
   d.innerHTML = '<img src="' + a.getAttribute('href') + '" alt="「' + a.dataset.name + '」の手紙の見本" width="1000" height="693">'
-    + '<p>「' + a.dataset.name + '」の手紙の見本（6さい）<br>謎は、年齢とご注文ごとに変わります。</p>'
+    + '<p>' + (a.dataset.cap || '「' + a.dataset.name + '」の手紙の見本（6さい）') + '<br>謎は、年齢とご注文ごとに変わります。</p>'
+    + '<p><a href="' + a.getAttribute('href') + '" target="_blank" rel="noopener">もっと大きく見る</a></p>'
     + '<button class="btn btn-sm" type="button">とじる</button>';
-  d.addEventListener('click', () => d.close());
+  d.addEventListener('click', ev => { if (!(ev.target.closest && ev.target.closest('a'))) d.close(); });
   d.addEventListener('close', () => d.remove());
   document.body.appendChild(d);
   d.showModal();
