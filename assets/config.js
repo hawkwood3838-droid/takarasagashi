@@ -41,6 +41,7 @@ window.KIT = {
     shougatsu: { label: 'お正月', note: 'お正月だけのお話です。家族やいとこと遊べるよう、名前は6人まで入れられます', names_max: 6 },
     setsubun: { label: '節分', note: '節分だけのお話です。豆まきの前に遊べます。合言葉は「ふくはうち」' },
     hinamatsuri: { label: 'ひなまつり', note: 'ひなまつりだけのお話です。きょうだいみんなで遊べます。合言葉は「ひなあられ」' },
+    fuyu: { label: '冬', note: '冬だけのお話です（12月〜2月）。サンタやクリスマスは出てきません。合言葉は「またあおう」' },
   },
   // ほかの通販サイトで買った人の引き換え（order.html?redeem=booth）。受付の仕組みの CONFIG.REDEEM.CHANNELS と同じキー
   REDEEM: {
@@ -59,6 +60,7 @@ window.KIT = {
     shougatsu: { from: '12-01', until: '01-07', soon: '12月から' },
     setsubun: { from: '01-10', until: '02-03', soon: '1月から' },
     hinamatsuri: { from: '02-01', until: '03-03', soon: '2月から' },
+    fuyu: { from: '12-01', until: '02-28', soon: '12月から' },
   },
   // お話（キット作成の stories.py と同じキー）
   // title は {漢字|よみ} の形で書く。販売ページでは漢字の上に小さくふりがなが付き、
@@ -89,6 +91,10 @@ window.KIT = {
       blurb: 'お城の門番カッチンの暗号を解いて、自分の力でお城の宝へ。' },
     { key: 'shouboutai', title: 'まちの ヒーロー {消防隊|しょうぼうたい}', host: 'しょうぼうしの ポンプ', line: 'year', occasions: ['birthday', 'everyday'],
       blurb: '消防士ポンプの訓練を一つずつこなして、勇気のメダルを探します。' },
+    { key: 'tanjoubi_shinbun', title: 'たんじょうび しんぶん {記者|きしゃ}', host: 'きしゃの ピッコ', line: 'year', occasions: ['birthday'],
+      blurb: '誕生日の子が新聞の主役。記者ピッコと取材カードを探します。' },
+    { key: 'okatazuke', title: 'おもちゃの おうちへ かえろう', host: 'りすの セッセ', line: 'year', occasions: ['everyday'],
+      blurb: '迷子のおもちゃを、りすのセッセとおうちへ。遊びながら片づけも。' },
     { key: 'xmas_minarai', title: '{見習|みなら}いサンタの お{手伝|てつだ}い', host: 'みならいサンタ ポポ', line: 'christmas', occasions: ['christmas'],
       blurb: '地図をなくした見習いサンタを助けて、プレゼントを探します。' },
     { key: 'xmas_tonakai', title: 'いたずらトナカイ', host: 'トナカイの ベル', line: 'christmas', occasions: ['christmas'],
@@ -101,6 +107,8 @@ window.KIT = {
       blurb: 'こわくない赤鬼ツノスケが隠した福を、豆まきの前に探します。' },
     { key: 'hinamatsuri', title: 'おひなさまの ひみつ', host: 'ぼんぼりの アカリ', line: 'hinamatsuri', occasions: ['hinamatsuri'],
       blurb: 'ぼんぼりのアカリが隠したお祝いの箱を、きょうだいみんなで探します。' },
+    { key: 'yukinokuni', title: '{雪|ゆき}の{国|くに}への かえりみち', host: 'オコジョの コロン', line: 'fuyu', occasions: ['fuyu'],
+      blurb: '迷いこんだ雪の子ちららを、オコジョのコロンと雪の国へ。' },
   ],
   // 隠し場所（キット作成側の SPOTS と同じ並び・同じキー）
   SPOTS: [

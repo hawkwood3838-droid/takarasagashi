@@ -9,7 +9,8 @@
     okashi: 'おかしの くにの ゆうしゃ', xmas_minarai: 'サンタの おてつだい めいじん', xmas_tonakai: 'トナカイ はかせ',
     xmas_santa: 'サンタの なかま', shougatsu_fuku: 'ふくの かみの なかま',
     densha: 'いちにんまえの うんてんし', oshiro: 'おしろの ゆうしゃ', shouboutai: 'ちびっこ しょうぼうし',
-    setsubun: 'まめまき めいじん', hinamatsuri: 'ひなだんの なかま', other: 'ぼうけんの たつじん',
+    setsubun: 'まめまき めいじん', hinamatsuri: 'ひなだんの なかま',
+    yukinokuni: 'ゆきの くにの ともだち', tanjoubi_shinbun: 'いちにんまえの きしゃ', okatazuke: 'おかたづけ めいじん', other: 'ぼうけんの たつじん',
   };
   const kana = s => s.title.replace(/\{([^|}]+)\|([^}]+)\}/g, '$2');  // {海賊|かいぞく} → かいぞく
   const toHira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));

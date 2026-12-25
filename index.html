@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>誕生日・お正月の宝探し（宝さがし）キット｜名前入りPDF｜おうちクエスト</title>
-<meta name="description" content="家の中でできる、名前入りの宝探しキット。お子さまの名前を入れて注文すると、その子のための暗号と宝の地図のPDFが、ふつうは数分で届きます。A4で印刷。誕生日・クリスマス・お正月など18のお話。3〜8さい980円、9〜12さい1,280円。">
+<meta name="description" content="家の中でできる、名前入りの宝探しキット。お子さまの名前を入れて注文すると、その子のための暗号と宝の地図のPDFが、ふつうは数分で届きます。A4で印刷。誕生日・クリスマス・お正月など21のお話。3〜8さい980円、9〜12さい1,280円。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="前の晩でも間に合う、名前入りの宝さがし">
-<meta property="og:description" content="名前を入れて注文すると、その子のための暗号と宝の地図がPDFで届きます。18のお話・3〜8さい 980円・9〜12さい 1,280円。">
+<meta property="og:description" content="名前を入れて注文すると、その子のための暗号と宝の地図がPDFで届きます。21のお話・3〜8さい 980円・9〜12さい 1,280円。">
 <meta property="og:url" content="https://hawkwood3838-droid.github.io/takarasagashi/">
 <meta property="og:image" content="https://hawkwood3838-droid.github.io/takarasagashi/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -114,6 +114,11 @@
       <h3 class="lineup-head">季節のお話：ひなまつり</h3>
       <p class="sub">子どもみんなの成長のお祝いに。きょうだいで一緒に遊べます。</p>
       <div class="lineup" id="lineup-hinamatsuri"></div>
+      </div>
+      <div class="lineup-block" id="season-fuyu" data-label="冬">
+      <h3 class="lineup-head">季節のお話：冬</h3>
+      <p class="sub">冬休みや雪の日に。サンタは出てこない冬のお話です。</p>
+      <div class="lineup" id="lineup-fuyu"></div>
       </div>
       </div>
 
@@ -250,7 +255,8 @@
   function card(s) {
     var open = K.inSeason(s.occasions);
     var season = s.line === 'christmas' ? '<span class="story-badge">クリスマス</span>' : s.line === 'shougatsu' ? '<span class="story-badge">お正月</span>'
-      : s.line === 'setsubun' ? '<span class="story-badge">節分</span>' : s.line === 'hinamatsuri' ? '<span class="story-badge">ひなまつり</span>' : '';
+      : s.line === 'setsubun' ? '<span class="story-badge">節分</span>' : s.line === 'hinamatsuri' ? '<span class="story-badge">ひなまつり</span>' : s.line === 'fuyu' ? '<span class="story-badge">冬</span>'
+      : s.occasions.join() === 'birthday' ? '<span class="story-badge">おたんじょうび専用</span>' : s.occasions.join() === 'everyday' ? '<span class="story-badge">ふだんの日専用</span>' : '';
     var soon = (K.SEASONS[s.occasions[0]] || {}).soon || '';
     var btn = open
       ? '<a class="btn btn-sm" href="order.html?story=' + encodeURIComponent(s.key) + '">このお話で注文する</a>'
@@ -279,6 +285,7 @@
   document.getElementById('lineup-shougatsu').innerHTML = K.STORIES.filter(function (s) { return s.line === 'shougatsu'; }).map(card).join('');
   document.getElementById('lineup-setsubun').innerHTML = K.STORIES.filter(function (s) { return s.line === 'setsubun'; }).map(card).join('');
   document.getElementById('lineup-hinamatsuri').innerHTML = K.STORIES.filter(function (s) { return s.line === 'hinamatsuri'; }).map(card).join('');
+  document.getElementById('lineup-fuyu').innerHTML = K.STORIES.filter(function (s) { return s.line === 'fuyu'; }).map(card).join('');
 
   // いちばん早く終わる季節のお話を、一覧の最初に出す（2026-12-23）。終わったサンタからの手紙は出さない
   var blocks = document.getElementById('lineup-blocks');
